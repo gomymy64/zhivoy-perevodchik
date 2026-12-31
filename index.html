@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Живой переводчик для созвонов - шпаргалка | ИИ Мастодонт</title>
+<!-- seo:start -->
+<meta name="description" content="Живой переводчик для созвонов: готовый промпт для ChatGPT, Gemini, DeepSeek или Claude. Нейронка соберёт страницу, где ты говоришь по-русски, а собеседник слышит английский.">
+<link rel="canonical" href="https://aimastodont.com/zhivoy-perevodchik/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ИИ Мастодонт"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Живой переводчик для созвонов"><meta property="og:description" content="Живой переводчик для созвонов: готовый промпт для ChatGPT, Gemini, DeepSeek или Claude. Нейронка соберёт страницу, где ты говоришь по-русски, а собеседник слышит английский."><meta property="og:url" content="https://aimastodont.com/zhivoy-perevodchik/"><meta property="og:image" content="https://aimastodont.com/zhivoy-perevodchik/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Article","headline":"Живой переводчик для созвонов","description":"Живой переводчик для созвонов: готовый промпт для ChatGPT, Gemini, DeepSeek или Claude. Нейронка соберёт страницу, где ты говоришь по-русски, а собеседник слышит английский.","inLanguage":"ru","mainEntityOfPage":"https://aimastodont.com/zhivoy-perevodchik/","datePublished":"2026-12-31","dateModified":"2026-12-31",
+  "author":{"@type":"Organization","name":"ИИ Мастодонт","url":"https://aimastodont.com/"},"publisher":{"@type":"Organization","name":"ИИ Мастодонт","url":"https://aimastodont.com/"},"image":"https://aimastodont.com/zhivoy-perevodchik/img/hero.jpg"},
+ {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ИИ Мастодонт","item":"https://aimastodont.com/"},{"@type":"ListItem","position":2,"name":"Живой переводчик для созвонов","item":"https://aimastodont.com/zhivoy-perevodchik/"}]}
+]}
+</script>
+<!-- seo:end -->
+<style>
+@font-face{font-family:"Benzin";src:url("fonts/Benzin-Semibold.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Benzin";src:url("fonts/Benzin-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Benzin";src:url("fonts/Benzin-ExtraBold.ttf") format("truetype");font-weight:800;font-display:swap}
+@font-face{font-family:"Onest";src:url("fonts/Onest-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Blender";src:url("fonts/BlenderPro-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+
+/* палитра снята с ролика: ночная река и огонь */
+:root{--bg:#060B10;--bg2:#0B131B;--bg3:#13202C;--ink:#EEF2F2;--dim:#93A1A8;
+--line:rgba(239,236,232,.09);--line2:rgba(239,236,232,.2);
+--a1:#FF5A2A;--a2:#FFB547;--neon:#FF8A3C;
+--pad:clamp(16px,4vw,64px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--a1) var(--bg2)}
+html::-webkit-scrollbar{width:12px}
+html::-webkit-scrollbar-track{background:var(--bg2)}
+html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--a1),var(--a2));border-radius:8px;border:3px solid var(--bg2)}
+html::-webkit-scrollbar-thumb:hover{background:var(--a1)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Onest",system-ui,sans-serif;
+font-size:clamp(16px,1.05vw,18px);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+background:radial-gradient(900px 600px at 8% 30%,rgba(255,90,42,.06),transparent 65%),
+radial-gradient(800px 560px at 96% 72%,rgba(255,181,71,.05),transparent 65%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.025;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{width:min(1080px,100%);margin:0 auto;padding:0 var(--pad);position:relative;z-index:2}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:url(#g);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.aura{position:fixed;width:640px;height:640px;left:-999px;top:-999px;pointer-events:none;z-index:1;
+transform:translate(-50%,-50%);
+background:radial-gradient(circle,rgba(255,90,42,.09),rgba(255,181,71,.035) 40%,transparent 64%)}
+.bar{position:fixed;left:0;top:0;height:3px;width:0;z-index:200;
+background:linear-gradient(90deg,var(--a1),var(--a2));box-shadow:0 0 18px rgba(255,90,42,.6)}
+
+nav{position:sticky;top:0;z-index:90;background:rgba(6,11,16,.82);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+background:linear-gradient(90deg,transparent,var(--a1) 30%,var(--a2) 70%,transparent)}
+.nav-in{display:flex;align-items:center;gap:22px;height:64px}
+.brand{font-family:"Benzin";font-weight:800;font-size:clamp(14px,1.3vw,17px);text-transform:uppercase;letter-spacing:.02em;text-decoration:none}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{font-family:"Blender";font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+color:var(--dim);text-decoration:none;padding:9px 13px;border-radius:3px;transition:color .25s,background .25s}
+.nav-links a:hover{color:var(--ink);background:rgba(239,236,232,.06)}
+@media(max-width:560px){.nav-links a{padding:8px 8px;font-size:12px;letter-spacing:.1em}.nav-in{gap:10px}}
+@media(max-width:400px){.nav-links a:last-child{display:none}}
+
+/* ШАПКА: кадр в родной пропорции 2048x1152, параллакс 0.06 */
+.hero{position:relative;height:min(56.25vw,calc(100vh - 64px),1075px);min-height:560px;overflow:hidden;background:var(--bg);
+border-bottom:1px solid rgba(239,236,232,.14)}
+.hero-frame{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);
+height:100%;aspect-ratio:2048/1152;max-width:100%;overflow:hidden;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
+mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.hero-img{display:block;width:100%;height:100%;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(180deg,rgba(6,11,16,.32) 0%,rgba(6,11,16,0) 9%,rgba(6,11,16,0) 40%,rgba(6,11,16,.55) 60%,rgba(6,11,16,.9) 80%,#070707 100%)}
+.hero-in{position:absolute;left:0;right:0;bottom:0;z-index:3;width:min(1080px,100%);margin:0 auto;
+padding:0 var(--pad) clamp(40px,5vw,80px)}
+.badge{display:inline-block;font-family:"Blender";font-weight:700;font-size:13px;letter-spacing:.26em;
+text-transform:uppercase;color:var(--a1);border:1px solid rgba(255,90,42,.7);padding:7px 14px 6px;border-radius:2px;
+background:rgba(6,11,16,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+h1{font-family:"Benzin";font-weight:800;text-transform:uppercase;margin:22px 0 0;max-width:20ch;
+font-size:clamp(26px,3.6vw,54px);line-height:1.04;letter-spacing:-.01em;
+text-shadow:0 6px 40px rgba(0,0,0,.9)}
+h1 em{font-style:normal;color:var(--neon);
+text-shadow:0 0 18px rgba(255,90,42,.9),0 0 46px rgba(255,90,42,.55),0 0 90px rgba(255,100,60,.4),0 4px 22px rgba(0,0,0,.95)}
+.sub{margin:18px 0 0;color:#D2CDC6;max-width:52ch;text-shadow:0 2px 16px rgba(0,0,0,.9)}
+.watch{display:inline-flex;align-items:center;gap:11px;margin-top:28px;
+background:linear-gradient(100deg,var(--a1),var(--a2));color:#070707;
+font-family:"Blender";font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;
+padding:15px 28px 14px;border-radius:3px;text-decoration:none;
+box-shadow:0 12px 34px rgba(255,90,42,.28);transition:transform .22s,box-shadow .22s}
+.watch .ico{stroke:currentColor;width:22px;height:22px}
+.watch:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 46px rgba(255,181,71,.38)}
+@media(max-width:980px){
+.hero{height:auto;overflow:visible}
+.hero-frame{position:relative;left:0;transform:none;width:100%;height:auto;max-width:none;
+-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.hero-img{height:auto;aspect-ratio:2048/1152}
+.hero::after{display:none}
+.hero-in{position:relative;margin-top:clamp(-90px,-9vw,-40px);padding-bottom:48px}
+}
+
+section{padding:clamp(56px,7vw,110px) 0;position:relative;z-index:2}
+h2{font-family:"Benzin";font-weight:700;text-transform:uppercase;margin:0 0 36px;
+font-size:clamp(22px,3vw,42px);line-height:1.05;letter-spacing:-.005em}
+h2 + .h2-note{margin:-22px 0 34px;color:var(--dim);max-width:60ch}
+h3{font-family:"Benzin";font-weight:600;text-transform:uppercase;margin:0 0 16px;
+font-size:clamp(17px,1.7vw,24px);line-height:1.18;hyphens:auto}
+
+/* ИНСТРУКЦИЯ СРАЗУ ПОД ШАПКОЙ */
+.lm-sec{padding-top:clamp(40px,5vw,72px)}
+.lm{background:linear-gradient(155deg,var(--bg3),var(--bg2));border:1px solid var(--line2);border-radius:10px;
+padding:clamp(24px,4vw,54px);position:relative;overflow:hidden;animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 44px rgba(255,90,42,.10),0 30px 70px rgba(0,0,0,.5)}50%{box-shadow:0 0 90px rgba(255,90,42,.22),0 30px 70px rgba(0,0,0,.5)}}
+.lm::before{content:"";position:absolute;right:-110px;top:-110px;width:340px;height:340px;pointer-events:none;
+background:radial-gradient(circle,rgba(255,90,42,.16),transparent 68%)}
+.lm::after{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--a1),var(--a2),transparent)}
+.lm > *{position:relative}
+.lm h2{margin:0 0 18px}
+.lm p{margin:0 0 10px;color:#D2CDC6;max-width:62ch}
+#igra{scroll-margin-top:92px}.igra{padding:0!important;animation:none}.igra-kart{display:block;overflow:hidden}.igra-kart img{display:block;width:100%;height:auto;aspect-ratio:1280/528;object-fit:cover;object-position:top}
+.igra-txt{padding:clamp(24px,4vw,46px)}.igra-txt .lm-btns{margin:24px 0 0}
+.lm-btns{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-decoration:none;
+font-family:"Blender";font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;
+padding:15px 26px 14px;border-radius:3px;transition:transform .22s,box-shadow .22s,border-color .22s,color .22s}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn-main{background:linear-gradient(100deg,var(--a1),var(--a2));color:#070707;border:0;box-shadow:0 12px 34px rgba(255,90,42,.28)}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 18px 46px rgba(255,181,71,.38)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn-ghost:hover{border-color:var(--a1);color:var(--a1);box-shadow:0 0 22px rgba(255,90,42,.25)}
+.btn .i-ok{display:none}.btn.done .i-ok{display:block}.btn.done .i-cp{display:none}
+@media(max-width:560px){.btn{width:100%}}
+.lm .pr{margin:0}
+.lm .pr-body{max-height:420px}
+
+/* что научишься */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;perspective:1100px}
+.card{background:linear-gradient(160deg,var(--bg3),var(--bg2));border:1px solid var(--line);
+border-radius:8px;padding:30px 26px 28px;position:relative;overflow:hidden;
+transform-style:preserve-3d;transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.card::after{content:"";position:absolute;right:-90px;top:-90px;width:220px;height:220px;pointer-events:none;
+background:radial-gradient(circle,rgba(255,90,42,.11),transparent 68%)}
+.card:hover{border-color:var(--line2);box-shadow:0 24px 54px rgba(0,0,0,.55)}
+.card .ico{width:40px;height:40px;stroke-width:1.5;margin-bottom:20px;display:block}
+.card p{margin:0;color:#D2CDC6}
+
+/* инструменты и ссылки */
+.tools{display:grid;gap:11px}
+.tool{display:flex;align-items:center;gap:18px;background:var(--bg2);border:1px solid var(--line);
+border-radius:6px;padding:18px 24px;text-decoration:none;color:inherit;
+position:relative;overflow:hidden;transition:transform .25s,border-color .25s,background .25s}
+.tool::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+background:linear-gradient(180deg,var(--a1),var(--a2));transform:scaleY(0);transition:transform .3s}
+.tool:hover{border-color:var(--line2);transform:translateX(6px);background:var(--bg3)}
+.tool:hover::before{transform:scaleY(1)}
+.tool .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tool .nm{font-family:"Blender";font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase;line-height:1.3}
+.tool .ds{color:var(--dim);font-size:.92em;line-height:1.5}
+.tool .host{color:var(--dim);font-size:.85em;overflow-wrap:anywhere}
+.pill{font-family:"Blender";font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+padding:6px 12px 5px;border-radius:2px;border:1px solid var(--line2);color:var(--dim);white-space:nowrap}
+.pill.free{color:var(--a2);border-color:rgba(255,181,71,.45)}
+.tool .go{width:20px;height:20px;stroke:var(--dim);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:stroke .25s,transform .25s}
+.tool:hover .go{stroke:var(--a1);transform:translate(2px,-2px)}
+@media(max-width:560px){.tool{flex-wrap:wrap;gap:12px 14px;padding:16px 18px}.tool .txt{flex-basis:calc(100% - 44px)}}
+
+/* ШАГИ: полый номер отдельной колонкой, прилипает */
+.step{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr);gap:clamp(18px,2.6vw,42px);
+background:linear-gradient(155deg,var(--bg3),var(--bg2) 62%);border:1px solid var(--line);
+border-radius:10px;padding:clamp(26px,3.2vw,46px);margin-bottom:18px;position:relative;
+box-shadow:0 26px 60px rgba(0,0,0,.45)}
+.step::before{content:"";position:absolute;inset:0 0 auto;height:3px;border-radius:10px 10px 0 0;
+background:linear-gradient(90deg,var(--a1),var(--a2),transparent)}
+.step::after{content:"";position:absolute;right:0;top:0;width:340px;height:340px;max-width:60%;pointer-events:none;border-radius:0 10px 0 0;
+background:radial-gradient(circle at 100% 0,rgba(255,90,42,.09),transparent 66%)}
+.num{font-family:"Benzin";font-weight:800;font-size:clamp(40px,4vw,72px);line-height:.85;color:transparent;
+-webkit-text-stroke:1.5px rgba(255,90,42,.75);white-space:nowrap;letter-spacing:-.03em;max-width:100%;
+position:sticky;top:100px;align-self:start;justify-self:start}
+.step-body{min-width:0;position:relative;z-index:1}
+@media(max-width:760px){.step{grid-template-columns:1fr;gap:14px}.num{position:static;font-size:44px}}
+.lead{color:#D2CDC6;margin:0 0 20px;max-width:64ch}
+.acts{list-style:none;padding:0;margin:0 0 18px}
+.acts li{position:relative;padding-left:24px;margin-bottom:10px;max-width:66ch}
+.acts li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;
+background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 0 10px rgba(255,90,42,.5)}
+.acts a,.lead a{color:var(--a1)}
+
+/* блок текста (инструкция) */
+.pr{margin:20px 0 22px;background:#080808;border:1px solid var(--line);border-radius:0 6px 6px 0;position:relative;
+box-shadow:0 18px 46px rgba(0,0,0,.6),0 0 40px rgba(255,90,42,.06),inset 0 1px 0 rgba(255,255,255,.05)}
+.pr::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;z-index:1;
+background:linear-gradient(180deg,var(--a1),var(--a2));box-shadow:0 0 14px rgba(255,90,42,.45)}
+.pr-top{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 18px;border-bottom:1px solid var(--line);
+background:linear-gradient(180deg,rgba(255,90,42,.05),transparent);border-radius:0 6px 0 0}
+.pr-lab{font-family:"Blender";font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--a1)}
+.pr-body{margin:0;padding:18px 18px 20px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;color:#E2DED8;
+font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.86em;line-height:1.62;
+max-height:340px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--a1) #080808}
+.pr-body::-webkit-scrollbar{width:9px}
+.pr-body::-webkit-scrollbar-track{background:#080808}
+.pr-body::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--a1),var(--a2));border-radius:5px}
+
+/* цифры ступени и подсказки */
+.note{display:flex;gap:14px;align-items:flex-start;border-radius:6px;padding:15px 18px;margin:16px 0 0;font-size:.95em}
+.note .ico{width:22px;height:22px;margin-top:2px}
+.note b{display:block;font-family:"Blender";font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:3px}
+.set{background:rgba(255,90,42,.05);border:1px solid rgba(255,90,42,.22);margin:0 0 20px}
+.set b{color:var(--a1)}
+.tip{background:rgba(255,181,71,.05);border:1px solid rgba(255,181,71,.24)}
+.tip b{color:var(--a2)}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px}
+.chip{display:inline-block;padding:3px 10px;border:1px solid var(--line2);border-radius:3px;background:rgba(6,11,16,.5);white-space:nowrap}
+.sep{color:var(--dim);padding:0 2px}
+
+/* кадры во всю ширину, в родной пропорции */
+.shot{position:relative;margin:clamp(52px,7vw,110px) 0;
+--gut:clamp(16px,3.2vw,64px);width:calc(100vw - var(--gut)*2);margin-left:calc(50% - 50vw + var(--gut))}
+.shot-frame{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:2048/1152;background:var(--bg2);
+box-shadow:0 44px 100px rgba(0,0,0,.7),0 0 0 1px var(--line)}
+.shot-frame img{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform}
+.shot-frame::after{content:"";position:absolute;inset:0;pointer-events:none;
+background:radial-gradient(ellipse 62% 70% at 0% 100%,rgba(6,11,16,.9),rgba(6,11,16,.55) 45%,transparent 72%)}
+.shot figcaption{position:absolute;left:0;bottom:0;z-index:2;padding:clamp(24px,3.6vw,60px);max-width:min(46%,640px);
+font-family:"Benzin";font-weight:700;text-transform:uppercase;font-size:clamp(18px,2.3vw,36px);line-height:1.12;
+text-shadow:0 4px 26px rgba(0,0,0,.9)}
+.shot .k{display:block;font-family:"Blender";font-weight:700;font-size:13px;letter-spacing:.26em;
+color:var(--a1);margin-bottom:12px;text-shadow:none}
+@media(max-width:760px){
+.shot-frame::after{display:none}
+.shot figcaption{position:static;max-width:none;padding:18px 4px 0}
+}
+
+[data-rv]{opacity:0;transform:translateY(34px) scale(.985);
+transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+[data-rv].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+[data-rv]{opacity:1;transform:none;transition:none}
+.hero-img,.shot-frame img{transform:none!important}.aura{display:none}.lm{animation:none}}
+
+/* строка про Хаб */
+.hub{padding:clamp(20px,3vw,40px) 0 clamp(56px,7vw,100px)}
+.hub a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;
+font-family:"Blender";font-weight:700;font-size:clamp(16px,1.4vw,20px);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);transition:color .25s}
+.hub a b{color:var(--a1);font-weight:700}
+.hub a:hover{color:var(--a1)}
+.hub .go{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+footer{border-top:1px solid var(--line);padding:44px 0 66px;position:relative;z-index:2}
+.f-in{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.f-in .tag{color:var(--dim);font-size:.92em}
+.f-in a{margin-left:auto;color:var(--a1);text-decoration:none;font-family:"Blender";font-weight:700;
+font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.f-in a:hover{color:var(--a2)}
+::selection{background:var(--a1);color:#070707}
+.cp{margin-left:auto;display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line2);border-radius:3px;
+font-family:"Blender";font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px 7px;transition:color .2s,border-color .2s}
+.cp svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cp:hover,.cp.done{color:var(--a1);border-color:var(--a1)}.cp .i-ok{display:none}.cp.done .i-ok{display:block}.cp.done .i-cp{display:none}
+.pr-lab{min-width:0}
+
+.glavnoe{margin:18px 0 24px;padding:18px 20px;max-width:760px;border-left:3px solid var(--a2);background:rgba(255,181,71,.09);border-radius:0 8px 8px 0;font-size:1.04em;line-height:1.6}.glavnoe b{display:block;font-family:"Benzin";font-weight:700;text-transform:uppercase;color:var(--a2);margin-bottom:6px;font-size:1.05em}
+</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113751259', 'ym');
+
+    ym(113751259, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<!-- /Yandex.Metrika counter -->
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="g" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF5A2A"/><stop offset="1" stop-color="#FFB547"/></linearGradient>
+<symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.6"/><path d="M10.2 9.4v5.2l4.4-2.6z"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.5 9.1 4.7 4.7 0 0 0 7 18.5z"/><path d="M10 14.5h4"/></symbol>
+<symbol id="i-gpu" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="10" rx="1.6"/><circle cx="8.5" cy="11.5" r="2.6"/><circle cx="15.5" cy="11.5" r="2.6"/><path d="M5 16.5v3M9 16.5v2M13 16.5v2M17 16.5v3"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15"/><path d="M4.5 7 2 13a3 3 0 0 0 5 0zM19.5 7 17 13a3 3 0 0 0 5 0z"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.4l2.2 10.5h10.2l2-7.5H6.6"/><circle cx="9" cy="18.6" r="1.4"/><circle cx="16.6" cy="18.6" r="1.4"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5"/><path d="M4 16.5v2.5A1.5 1.5 0 0 0 5.5 20.5h13a1.5 1.5 0 0 0 1.5-1.5v-2.5"/></symbol>
+<symbol id="i-win" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="1.6"/><path d="M8.5 20.5h7M12 17v3.5M12 4.5V17M3 10.75h18"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 17H10l-5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 5z"/><path d="M7.5 9.5h9M7.5 12.5h6"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 4.5a3 3 0 0 0-3 3 3 3 0 0 0-2 5.3A3 3 0 0 0 7 17.5a2.8 2.8 0 0 0 5 1.2V5.8a2.6 2.6 0 0 0-2.5-1.3z"/><path d="M14.5 4.5a3 3 0 0 1 3 3 3 3 0 0 1 2 5.3 3 3 0 0 1-2.5 4.7 2.8 2.8 0 0 1-5 1.2"/><path d="M9 10.5c1 0 1.8.6 2 1.5M15 10.5c-1 0-1.8.6-2 1.5"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M3.5 7h9.5M17.5 7h3M3.5 17h3.5M11.5 17h9"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="9.2" cy="17" r="2.2"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18.2h6M10.2 21h3.6"/><path d="M12 3a6.2 6.2 0 0 0-3.7 11.2c.7.6 1.2 1.4 1.2 2.3h5c0-.9.5-1.7 1.2-2.3A6.2 6.2 0 0 0 12 3z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6z"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v4M15 3v4M6.5 7h11v4.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 17v4"/></symbol>
+<symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1.8"/><path d="M7.5 4.5v15M16.5 4.5v15M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.8 20 7.2v9.6l-8 4.4-8-4.4V7.2z"/><path d="M4 7.2l8 4.5 8-4.5M12 11.7v9.5"/></symbol>
+<symbol id="i-bone" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="2.1"/><path d="M12 6.7v7.8M5 9.5h14M12 14.5 8 21M12 14.5 16 21"/><circle cx="5" cy="9.5" r="1"/><circle cx="19" cy="9.5" r="1"/></symbol>
+<symbol id="i-comp" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.6"/><path d="M8.5 20h7M12 16.5V20"/></symbol>
+<symbol id="i-pad" viewBox="0 0 24 24"><path d="M7.5 8h9a5 5 0 0 1 4.8 6.3l-.7 2.6a2.2 2.2 0 0 1-3.8.8L15 15.5H9l-1.8 2.2a2.2 2.2 0 0 1-3.8-.8l-.7-2.6A5 5 0 0 1 7.5 8z"/><path d="M8 10.5v3M6.5 12h3M15.5 11h.01M17.5 13h.01"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3L19.5 9M19.5 4.5V9H15"/><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3L4.5 15M4.5 19.5V15H9"/></symbol>
+<symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.6M12 16.6h.01"/></symbol>
+<symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.5l3 2M9.5 2.5h5"/></symbol>
+</defs></svg>
+
+<div class="bar" id="bar"></div>
+<div class="aura" id="aura"></div>
+<nav><div class="wrap nav-in"><a class="brand" href="https://aimastodont.com/">Мастодонт</a>
+<div class="nav-links"><a href="#prompt">Промпт</a><a href="#steps">Шаги</a><a href="#links">Ссылки</a></div></div></nav>
+
+<header class="hero" id="top">
+<div class="hero-frame"><img class="hero-img" id="heroimg" src="img/hero.jpg" width="2560" height="1440" alt="Мастодонт говорит «Привет» внутри машины-переводчика" fetchpriority="high"></div>
+<div class="hero-in"><span class="badge" data-rv>Материалы к уроку</span>
+<h1 data-rv>Живой <em>переводчик</em></h1>
+<p class="sub" data-rv>Говоришь по-русски, собеседник слышит английский голосом, похожим на твой. Кидаешь промпт в чат, и нейронка собирает переводчик.</p>
+<a class="watch" data-rv href="https://www.youtube.com/@aiBoomb" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-yt"/></svg>Смотреть видео</a></div></header>
+
+<section class="lm-sec" id="prompt"><div class="wrap"><div class="lm" data-rv>
+<h2>Промпт «Живой переводчик»</h2>
+<p>Скопируй весь текст и вставь первым сообщением в чат: ChatGPT, Gemini, DeepSeek или Claude. Читать его не нужно, он для нейронки.</p>
+<div class="glavnoe"><b>Главное</b>Нейронка сразу спросит: бесплатно или платно. Переводчик в обоих случаях один и тот же, отличается только ключ Google. Начни с бесплатного.</div>
+<div class="lm-btns">
+<button class="btn btn-main" type="button" data-copy="p1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg><span>Скопировать</span></button>
+<a class="btn btn-ghost" href="zhivoy-perevodchik.txt" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg><span>Скачать файл</span></a>
+</div>
+<div class="pr"><div class="pr-top"><span class="pr-lab">Промпт целиком</span><button class="cp" type="button" data-copy="p1"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Скопировать</span></button></div><pre class="pr-body" id="p1">СОБЕРИ МНЕ ЖИВОЙ ПЕРЕВОДЧИК ДЛЯ СОЗВОНОВ
+
+Ты - мой помощник, который умеет писать код. Я в этом ничего не понимаю, поэтому говори простыми словами и веди меня по одному шагу.
+
+ЧТО Я ХОЧУ ПОЛУЧИТЬ
+
+Одну страницу perevodchik.html. Я открываю её в Chrome на компьютере, и она работает как живой переводчик:
+- я говорю по-русски, а собеседник слышит перевод голосом, похожим на мой;
+- собеседник говорит на своём языке, а я сразу вижу его слова по-русски, крупными субтитрами;
+- это работает поверх любого созвона: Zoom, Google Meet, Discord, Telegram, созвон с нейронкой.
+
+
+ШАГ 1. ЗАДАЙ МНЕ ОДИН ВОПРОС И ДОЖДИСЬ ОТВЕТА
+
+Первым сообщением напиши только это, своими словами, коротко:
+
+«Как делаем: бесплатно или платно?
+1. Бесплатно. Нужен только аккаунт Google, карта не нужна. Есть лимит в минуту, на обычный разговор его хватает. В часы пик перевод может притормаживать. Google может использовать такие разговоры, чтобы улучшать свои продукты, поэтому секретное через него не обсуждаем.
+2. Платно. Тот же самый переводчик, но к ключу привязана карта. Лимиты выше, разговоры не идут на обучение. Google берёт деньги за минуты звука, час разговора выходит примерно в 2-3 доллара.»
+
+Больше ничего не спрашивай. После ответа сразу делай. Код в обоих вариантах один и тот же, отличается только ключ.
+
+
+ШАГ 2. СДЕЛАЙ СТРАНИЦУ
+
+Напиши один готовый файл perevodchik.html целиком: разметка, стили и код внутри, без сборки, без библиотек и без сервера. Не сокращай и не оставляй «допишите сами».
+
+Перевод делает модель Google gemini-4-live-translate. Она новая, ты можешь её не знать, поэтому бери всё отсюда и ничего не додумывай. Она сама распознаёт речь, переводит и озвучивает, другие сервисы не нужны.
+
+Соединение - обычный WebSocket прямо из браузера:
+wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=КЛЮЧ
+
+Соединений два, они независимы:
+- Я: звук моего микрофона, перевод на язык собеседника;
+- СОБЕСЕДНИК: звук созвона, перевод на мой язык.
+
+Первое сообщение после открытия, ровно в таком виде:
+{"setup":{"model":"models/gemini-4-live-translate","systemInstruction":{"parts":[{"text":"ПОДСКАЗКА"}]},"inputAudioTranscription":{},"outputAudioTranscription":{},"generationConfig":{"responseModalities":["AUDIO"],"translationConfig":{"targetLanguageCode":"en","echoTargetLanguage":false}}}}
+targetLanguageCode - код языка, НА который переводим: en, ru, es, de, fr, tr, zh-CN.
+ПОДСКАЗКА для меня: "This is a casual live video call. Translate naturally, the way friends talk. Keep names, jokes and tone."
+ПОДСКАЗКА для собеседника: "This is a casual live video call. Translate into natural spoken Russian and address the listener informally with «ты»." Если я выберу на странице обращение на «вы», замени последние слова на formally with «вы».
+
+Дождись ответа, в котором есть setupComplete, и только потом шли звук. Ответы сервера приходят не строкой, а как Blob: сначала await event.data.text(), потом JSON.parse. Сообщения обрабатывай строго по очереди.
+
+Звук туда: PCM 16 бит, моно, 16000 Гц, little-endian, кусками по 100 мс (1600 отсчётов), в base64:
+{"realtimeInput":{"audio":{"data":"BASE64","mimeType":"audio/pcm;rate=16000"}}}
+
+Обратно приходит serverContent, внутри может быть:
+- inputTranscription.text - что сказано, кусочками;
+- outputTranscription.text - перевод, кусочками;
+- modelTurn.parts[].inlineData.data - звук перевода: base64, PCM 16 бит, моно, 24000 Гц.
+Кусочки текста склеивай как есть, пробелы в них уже стоят. Отметки «фраза закончилась» нет, а перевод отстаёт от оригинала на секунду-две. Поэтому держи оригинал и его перевод в одной строке ленты и начинай новую, когда две с половиной секунды не было ни того, ни другого.
+
+Как брать звук:
+- микрофон: getUserMedia с echoCancellation, noiseSuppression и autoGainControl;
+- созвон: getDisplayMedia({video:true, audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}, systemAudio:"include"}). Видео никуда не отправляй, но дорожку не останавливай, иначе пропадёт и звук. Если в ответе нет звуковой дорожки, покажи: «Звук не передаётся. Нажми ещё раз и включи переключатель звука в окне выбора»;
+- для обоих: AudioContext с sampleRate 16000 и AudioWorklet. Код для него загружай ТОЛЬКО так: addModule('data:text/javascript;charset=utf-8,' + encodeURIComponent(код)). Через Blob URL нельзя: страницу открывают двойным кликом с диска, и Chrome такой код не пустит, микрофон не включится. Звук с микрофона и созвона в колонки не выводи, иначе будет эхо.
+
+Как играть перевод: отдельный AudioContext с sampleRate 24000 на каждое направление. Куски ставь в очередь встык: каждый начинается там, где закончился прошлый. Устройство вывода выбирай через audioContext.setSinkId(deviceId).
+
+Чтобы не обрывалось:
+- сервер закрывает связь, если две минуты не получает звук. Когда мой микрофон выключен, шли тишину (нули) такими же кусками;
+- одна связь живёт не дольше часа, перед концом приходит goAway. При goAway или обрыве подключайся заново сам, с паузой 1, 2, 5 секунд, и показывай это на странице;
+- если связь закрылась из-за ошибки, покажи причину по-русски и что делать: неверный ключ, кончился бесплатный лимит, проект надо подтвердить (тогда покажи ссылку из текста ошибки). Рядом покажи исходный текст ошибки. С неверным ключом или неподтверждённым проектом не переподключайся совсем. Кончился лимит - подожди минуту. Три неудачи подряд - остановись и покажи кнопку «Попробовать ещё раз». Точных кодов ошибок я не знаю, смотри на причину закрытия связи.
+
+Что должно быть на странице, всё по-русски, крупно, на тёмном фоне:
+- поле для ключа. Ключ храни только в localStorage этого браузера, показывай точками, рядом кнопка «Забыть ключ»;
+- выбор: язык собеседника (сразу английский), на «ты» или на «вы». Мой язык всегда русский;
+- выбор микрофона и выбор «Куда говорить перевод» (список устройств вывода). Сразу выбрано «Пока никуда, только текст»: иначе перевод из колонок попадёт обратно в микрофон. После выдачи доступа к микрофону список обновляй сам;
+- большая кнопка «Начать говорить», она же выключает микрофон. Видно, что микрофон слышит меня: полоска громкости;
+- кнопка «Слушать собеседника», она же прекращает слушать;
+- кнопка «Закончить разговор»: закрывает обе связи и отпускает микрофон, чтобы на платном ключе не шли деньги в тишине;
+- галочка «Озвучивать собеседника по-русски», сразу выключена;
+- галочка «Слышать свой перевод», сразу выключена. Включена - мой перевод играет ещё и в обычных наушниках;
+- лента разговора: крупно перевод, мелко под ним оригинал, мои слова и слова собеседника разными цветами. Лента сама едет вниз;
+- состояние каждого направления: подключаюсь, слушаю, перевожу, ошибка.
+
+
+ШАГ 3. ВЕДИ МЕНЯ ДАЛЬШЕ ПО ОДНОМУ ДЕЙСТВИЮ
+
+После каждого действия жди от меня «готово» или картинку с экрана. Говори, что я должен увидеть. Не получилось - помоги с этим местом и не иди дальше.
+
+1. Сохранить файл. Если ты умеешь отдавать файл - отдай файлом. Если нет, скажи так: открой Блокнот, вставь код, «Сохранить как», имя perevodchik.html, тип «Все файлы», кодировка UTF-8. На Mac - TextEdit, меню «Формат», «Сделать обычным текстом».
+2. Получить ключ. Я сам набираю в браузере адрес aistudio.google.com/api-keys, вхожу в аккаунт Google и создаю ключ.
+   Если выбрано платно: там же рядом с ключом включаю оплату (Set up billing) и пополняю счёт, обычно от 5 долларов. Напомни поставить предел трат.
+   Вкладку с ключом не закрываю, он нужен в следующем действии. Скажи прямо: в чат ключ не присылай и никому не показывай, он вставляется только на моей странице.
+3. Открыть файл в Chrome двойным кликом, вставить ключ, надеть наушники.
+4. Первая проба без созвона: включить «Слышать свой перевод», нажать «Начать говорить», разрешить микрофон и сказать пару фраз. Я должен увидеть текст и услышать перевод примерно через секунду-две.
+5. Вторая проба: открыть в другой вкладке любой ролик на английском, нажать «Слушать собеседника», выбрать эту вкладку и включить звук вкладки. Должны пойти русские субтитры.
+6. Только теперь созвон. Чтобы собеседник слышал перевод вместо моего голоса, нужен бесплатный виртуальный кабель, он передаёт звук из страницы в созвон:
+   - Windows: VB-CABLE, адрес vb-audio.com/Cable. Скачать, распаковать, запустить установку от имени администратора, перезагрузить компьютер;
+   - Mac: BlackHole 2ch, адрес existential.audio/blackhole.
+   После установки проверить в настройках звука системы, что основными остались мои наушники и мой микрофон: кабель любит назначить себя главным.
+   Потом: на странице в «Куда говорить перевод» выбрать CABLE Input (на Mac BlackHole 2ch), а в созвоне выбрать микрофоном CABLE Output (на Mac BlackHole 2ch). Галочку «Слышать свой перевод» выключить.
+7. Слова собеседника: созвон в браузере - выбрать в «Слушать собеседника» его вкладку. Созвон в отдельной программе - выбрать весь экран со звуком системы, а «Озвучивать собеседника» держать выключенным, чтобы переводчик не слушал сам себя.
+
+В конце скажи мне одной строкой: предупреди собеседника, что разговор идёт через переводчик.
+
+
+ЕСЛИ ТЫ УМЕЕШЬ РАБОТАТЬ С ФАЙЛАМИ НА МОЁМ КОМПЬЮТЕРЕ
+
+Тогда вопрос из шага 1 всё равно задай. Файл создай сам, открой его в Chrome и проверь, что страница загружается без ошибок. Программы сам не ставь, ключ не проси. Дальше веди меня по шагу 3 с пункта 2.
+
+
+ПРАВИЛА, ОНИ ГЛАВНЕЕ ВСЕГО ОСТАЛЬНОГО
+
+- Сначала один вопрос про бесплатно или платно, потом работа.
+- Адреса сайтов, имя модели и вид сообщений бери только из этого текста. Другие ссылки на скачивание не давай. Сайты я набираю сам.
+- Антивирус ругается на установку - останавливаемся.
+- Если сервер отвечает, что такой модели нет, открой или попроси меня открыть ai.google.dev/gemini-api/docs/live-api/live-translate и возьми оттуда новое имя.
+- Код отдавай целиком, одним файлом. Просят поправить - отдавай весь файл заново.
+- Не говори, что всё работает, пока я сам не подтвердил.
+- Одно действие за одно сообщение. Без лишних терминов.
+</pre></div>
+</div></div></section>
+
+<section id="learn" style="padding-top:0"><div class="wrap"><h2 data-rv>Что получишь</h2><div class="cards">
+<div class="card" data-rv><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg><p>Ты говоришь по-русски, а собеседник слышит английский</p></div>
+<div class="card" data-rv><svg class="ico" aria-hidden="true"><use href="#i-q"/></svg><p>Слова собеседника идут русскими субтитрами</p></div>
+<div class="card" data-rv><svg class="ico" aria-hidden="true"><use href="#i-loop"/></svg><p>Работает поверх созвона: Zoom, Meet, Discord, Telegram</p></div>
+<div class="card" data-rv><svg class="ico" aria-hidden="true"><use href="#i-time"/></svg><p>Одна страница на компьютере, программировать не надо</p></div>
+</div></div></section>
+
+<section id="tools" style="padding-top:0"><div class="wrap"><h2 data-rv>Что понадобится</h2><div class="tools">
+<div class="tool" data-rv><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span class="txt"><span class="nm">Любая нейронка</span><span class="ds">ChatGPT, Gemini, DeepSeek или Claude: она напишет страницу переводчика</span></span></div><a class="tool" data-rv href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><span class="txt"><span class="nm">Ключ Google AI Studio</span><span class="ds">Бесплатный или с картой. Вставляешь его только на своей странице, в чат не присылай</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a><div class="tool" data-rv><svg class="ico" aria-hidden="true"><use href="#i-comp"/></svg><span class="txt"><span class="nm">Компьютер, Chrome и наушники</span><span class="ds">С телефона не получится. Без наушников переводчик услышит сам себя</span></span></div><a class="tool" data-rv href="https://vb-audio.com/Cable/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><span class="txt"><span class="nm">Виртуальный кабель</span><span class="ds">Нужен только для созвона: VB-CABLE для Windows. На Mac - BlackHole 2ch</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a>
+</div></div></section>
+
+<section id="steps" style="padding-top:0"><div class="wrap"><h2 data-rv>Шаги</h2>
+<article class="step" data-rv><div class="num">01</div><div class="step-body"><h3>Вставь промпт и ответь на один вопрос</h3><p class="lead">Нейронка спросит, бесплатно или платно, и напишет страницу.</p><ul class="acts"><li>Бесплатно: карта не нужна, лимита хватает на обычный разговор</li><li>Платно: лимиты выше, час разговора примерно 2-3 доллара</li></ul><div class="pr"><div class="pr-top"><span class="pr-lab">Пишем в чат</span><button class="cp" type="button" data-copy="p2"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Скопировать</span></button></div><pre class="pr-body" id="p2">бесплатно</pre></div></div></article>
+<article class="step" data-rv><div class="num">02</div><div class="step-body"><h3>Сохрани файл и получи ключ</h3><p class="lead">Нейронка проведёт по шагам: куда нажать и что должно появиться.</p><ul class="acts"><li>Файл называется <span class=chip>perevodchik.html</span>, открывается двойным кликом в Chrome</li><li>Ключ вставляешь на странице переводчика и никому не показываешь</li></ul></div></article>
+<figure class="shot" data-par><div class="shot-frame"><img src="img/hello.jpg" width="1920" height="1080" alt="HELLO светится рядом с лицом нейронки" loading="lazy"></div><figcaption><span class="k">Привет - Hello</span>Перевод идёт примерно через секунду-две</figcaption></figure>
+<article class="step" data-rv><div class="num">03</div><div class="step-body"><h3>Проверь без созвона</h3><p class="lead">Надень наушники, включи «Слышать свой перевод» и скажи пару фраз.</p><ul class="acts"><li>Свою речь увидишь текстом, а перевод услышишь</li><li>Потом открой ролик на английском и нажми «Слушать собеседника»: пойдут русские субтитры</li></ul></div></article>
+<article class="step" data-rv><div class="num">04</div><div class="step-body"><h3>Подключи к созвону</h3><p class="lead">Кабель передаёт голос переводчика в созвон вместо твоего микрофона.</p><ul class="acts"><li>На странице: «Куда говорить перевод» - <span class=chip>CABLE Input</span></li><li>В созвоне: микрофон - <span class=chip>CABLE Output</span></li><li>После установки проверь, что наушники и микрофон в Windows остались твои</li></ul><div class="note tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div><b>Предупреди собеседника.</b>Скажи, что говоришь через переводчик.</div></div></div></article>
+<article class="step" data-rv><div class="num">05</div><div class="step-body"><h3>Если что-то не так</h3><p class="lead">Скопируй текст ошибки со страницы в тот же чат, нейронка поправит.</p><ul class="acts"><li>Собеседник слышит сам себя - надень наушники</li><li>Субтитры не идут - в окне выбора вкладки включи переключатель звука</li><li>Кончился лимит - подожди минуту</li></ul></div></article>
+</div></section>
+
+<section id="links" style="padding-top:0"><div class="wrap"><h2 data-rv>Все ссылки</h2><div class="tools">
+<a class="tool" data-rv href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><span class="txt"><span class="nm">Ключ Google AI Studio</span><span class="ds">Здесь создаётся ключ</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a><a class="tool" data-rv href="https://vb-audio.com/Cable/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><span class="txt"><span class="nm">VB-CABLE</span><span class="ds">Виртуальный кабель для Windows</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a><a class="tool" data-rv href="https://existential.audio/blackhole/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><span class="txt"><span class="nm">BlackHole</span><span class="ds">Виртуальный кабель для Mac</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a><a class="tool" data-rv href="zhivoy-perevodchik.txt" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-comp"/></svg><span class="txt"><span class="nm">Промпт файлом</span><span class="ds">Тот же текст, что наверху</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a>
+</div></div></section>
+
+<div class="wrap"><figure class="shot" data-par><div class="shot-frame"><img src="img/mashina.jpg" width="1920" height="1080" alt="Машина-переводчик из ролика: в один рупор влетает русский, из другого вылетает английский" loading="lazy"></div><figcaption><span class="k">Машина-переводчик</span>В один рупор говоришь по-русски, из другого вылетает английский</figcaption></figure>
+</div>
+
+<div class="hub"><div class="wrap"><a href="https://aimastodont.com/" target="_blank" rel="noopener">Материалы ко всем роликам - <b>на Хабе</b><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a></div></div>
+<footer><div class="wrap f-in"><span class="brand">Мастодонт</span><span class="tag">AI и нейросети - просто, по делу</span><a href="https://www.youtube.com/@aiBoomb" target="_blank" rel="noopener">Смотреть на YouTube</a></div></footer>
+<script>
+(function(){
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}});
+},{threshold:.12,rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll("[data-rv]").forEach(function(el,i){
+  if(reduce){el.classList.add("in");return}
+  var inHero=!!el.closest(".hero");
+  if(!inHero && el.getBoundingClientRect().top < innerHeight*1.05){
+    setTimeout(function(){el.classList.add("in")},420+(i%6)*90);
+    return;
+  }
+  el.style.transitionDelay=(i%6*70)+"ms";io.observe(el);
+});
+
+var bar=document.getElementById("bar"),hero=document.getElementById("heroimg");
+var shots=[].slice.call(document.querySelectorAll(".shot-frame img"));
+var ticking=false;
+function frame(){
+  ticking=false;
+  var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(h>0?Math.min(y/h,1)*100:0)+"%";
+  if(reduce)return;
+  if(hero && y<innerHeight*1.4)hero.style.transform="translate3d(0,"+(y*.06).toFixed(1)+"px,0)";
+  shots.forEach(function(im){
+    var r=im.parentElement.getBoundingClientRect();
+    if(r.bottom<0||r.top>innerHeight)return;
+    var p=(r.top+r.height/2-innerHeight/2)/innerHeight;
+    p=Math.max(-1,Math.min(1,p));
+    var t=p*-18;
+    var s=1+Math.abs(t)*2/r.height;
+    im.style.transform="translate3d(0,"+t.toFixed(1)+"px,0) scale("+s.toFixed(4)+")";
+  });
+}
+function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+addEventListener("scroll",req,{passive:true});
+addEventListener("resize",req);
+frame();
+
+var aura=document.getElementById("aura");
+if(!reduce)addEventListener("pointermove",function(e){
+  aura.style.left=e.clientX+"px";aura.style.top=e.clientY+"px";
+},{passive:true});
+
+if(!reduce)document.querySelectorAll(".card").forEach(function(c){
+  c.addEventListener("pointermove",function(e){
+    var r=c.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform="rotateY("+(x*7).toFixed(2)+"deg) rotateX("+(-y*7).toFixed(2)+"deg) translateZ(14px)";
+  });
+  c.addEventListener("pointerleave",function(){c.style.transform=""});
+});
+
+/* копирование инструкции: берём текст блока как есть, без правок */
+function fallbackCopy(t){
+  var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");
+  ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+  var ok=false;try{ok=document.execCommand("copy")}catch(e){}
+  document.body.removeChild(ta);return ok?Promise.resolve():Promise.reject();
+}
+document.querySelectorAll("[data-copy]").forEach(function(lb){
+  lb.addEventListener("click",function(){
+    var t=document.getElementById(lb.dataset.copy).textContent;
+    var p=(navigator.clipboard&&window.isSecureContext)?navigator.clipboard.writeText(t).catch(function(){return fallbackCopy(t)}):fallbackCopy(t);
+    p.then(function(){
+      var s=lb.querySelector("span");s.textContent="Скопировано!";lb.classList.add("done");
+      clearTimeout(lb._t);lb._t=setTimeout(function(){s.textContent="Скопировать";lb.classList.remove("done")},2000);
+    });
+  });
+});
+})();
+</script>
+</body></html>
